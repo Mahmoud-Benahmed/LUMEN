@@ -1,14 +1,27 @@
 @import "tailwindcss";
+
 @theme inline {
-  --color-ink: #0a0a0a;
+  --color-ink: #090909;
   --color-mist: #a3a3a3;
-  --font-display: var(--font-jost), sans-serif;
+  --color-graphite: #222222;
+  --font-display: var(--font-archivo), sans-serif;
   --font-body: var(--font-manrope), sans-serif;
 }
+
+html { scroll-behavior: smooth; }
 body { background: var(--color-ink); color: #fff; font-family: var(--font-body); }
+.font-display { font-variation-settings: "wdth" 112; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: var(--color-mist); }
+.marquee-track { animation: marquee 34s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
 .splash { animation: out .4s ease 1s forwards; }
 .splash svg { animation: in .7s ease both; }
 @keyframes in { from { opacity: 0 } }
 @keyframes out { to { opacity: 0; visibility: hidden } }
-@media (prefers-reduced-motion: reduce) { .splash { display: none !important } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .splash { display: none !important; }
+  .marquee-track { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

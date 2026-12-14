@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Jost, Manrope } from "next/font/google";
+import { Archivo, Manrope } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Splash from "@/components/Splash";
 import "./globals.css";
 
-const jost = Jost({ subsets: ["latin", "latin-ext"], variable: "--font-jost" });
+const archivo = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-archivo" });
 const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-manrope" });
 
-export const metadata: Metadata = { title: "LUMEN", description: "Modern clothing for Europe." };
+export const metadata: Metadata = { title: "LUMEN — Made for the everyday", description: "Thoughtful clothing, designed to move with you. Discover new arrivals from LUMEN." };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jost.variable} ${manrope.variable}`}>
-      <body>
+    <html lang="en" className={`${archivo.variable} ${manrope.variable} bg-ink`}>
+      <body className="font-body">
         <Splash />
         <Navbar />
         <main>{children}</main>
