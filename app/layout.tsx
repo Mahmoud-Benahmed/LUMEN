@@ -8,7 +8,7 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-archivo" });
 const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-manrope" });
 
-export const metadata: Metadata = { title: "LUMEN — Made for the everyday", description: "Thoughtful clothing, designed to move with you. Discover new arrivals from LUMEN." };
+export const metadata: Metadata = { title: "LUMEN", description: "Thoughtful clothing, designed to move with you. Discover new arrivals from LUMEN." };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

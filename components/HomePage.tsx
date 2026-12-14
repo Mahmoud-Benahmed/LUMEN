@@ -13,10 +13,10 @@ const campaigns = [
 const marqueeWords = ["LUMEN", "GLOW", "RADIANCE", "BEAUTY", "ELEGANCE", "LIGHT"];
 
 const products = [
-  { name: "The Form Jacket", category: "Lightweight outerwear", price: "€129", tag: "NEW" },
-  { name: "Everyday Trouser", category: "Relaxed tailoring", price: "€89", tag: "" },
-  { name: "Studio Overshirt", category: "Cotton twill", price: "€110", tag: "NEW" },
-  { name: "Transit Sneaker", category: "Low-profile leather", price: "€145", tag: "" },
+  { name: "The Form Jacket", category: "Lightweight outerwear", price: "€129", tag: "NEW", image: "/images/men/the-form-jacket.jpg", alt: "The Form Jacket — black minimalist zip-up outerwear" },
+  { name: "Everyday Trouser", category: "Relaxed tailoring", price: "€89", tag: "", image: "/images/men/everyday-trouser.jpg", alt: "Everyday Trouser — tailored stone chino trousers" },
+  { name: "Studio Overshirt", category: "Cotton twill", price: "€110", tag: "NEW", image: "/images/men/studio-overshirt.jpg", alt: "Studio Overshirt — tan structured cotton-twill overshirt" },
+  { name: "Transit Sneaker", category: "Low-profile leather", price: "€145", tag: "", image: "/images/transit-sneaker.jpg", alt: "Transit Sneaker — minimalist white low-profile leather sneakers" },
 ];
 
 const tabs = {
@@ -185,7 +185,7 @@ function ProductRows() {
         {products.map((product, index) => (
           <Link href="/new-deals" key={product.name} className="group min-w-0">
             <div className={`relative aspect-[4/5] overflow-hidden bg-graphite ${index % 2 === 0 ? "rounded-t-[40%]" : "rounded-t-[1.25rem]"}`}>
-              <Image src="/images/trend-editorial.png" alt={`${product.name} in the LUMEN seasonal collection`} fill loading="lazy" className={`object-cover transition duration-700 group-hover:scale-105 ${index % 2 === 1 ? "object-[58%_center]" : "object-[38%_center]"}`} sizes="(max-width: 768px) 50vw, 25vw" />
+              <Image src={product.image} alt={product.alt} fill loading="lazy" className="object-cover object-center transition duration-700 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 25vw" />
               {product.tag && <span className="absolute left-3 top-3 bg-white px-2.5 py-1 text-[9px] font-bold tracking-[0.14em] text-black">{product.tag}</span>}
               <span className="absolute inset-x-2 bottom-2 translate-y-2 rounded-full bg-white px-3 py-3 text-center text-xs font-bold text-black opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Discover the piece</span>
             </div>
@@ -214,7 +214,7 @@ function AboutBrand() {
   return (
     <section id="about" className="mx-auto grid max-w-[1440px] gap-8 px-5 py-16 md:grid-cols-2 md:items-center md:gap-14 md:px-12 md:py-28 lg:px-20">
       <div className="relative min-h-[360px] overflow-hidden rounded-[1.5rem] bg-graphite md:min-h-[580px]">
-        <Image src="/images/trend-editorial.png" alt="A LUMEN look in a sculptural concrete city space" fill className="object-cover object-[45%_center]" sizes="(max-width: 768px) 100vw, 50vw" />
+        <Image src="/images/home/about-brand-studio.jpg" alt="Neutral-toned garments hanging on a minimalist wooden rack inside the LUMEN design studio" fill className="object-cover object-center" sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
       <div className="py-2 md:py-10"><p className="eyebrow">DESIGNED TO LIVE IN</p><h2 className="mt-4 font-display text-5xl font-extrabold leading-[0.9] tracking-[-0.055em] md:text-7xl">ABOUT<br />THE BRAND.</h2>
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-b border-white/15" role="tablist" aria-label="About LUMEN">

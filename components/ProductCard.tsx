@@ -21,7 +21,7 @@ export default function ProductCard({ product, index }: { product: CatalogProduc
           alt={product.image_alt || product.name}
           fill
           loading={index < 4 ? "eager" : "lazy"}
-          className={`object-cover transition duration-700 group-hover:scale-105 ${index % 3 === 1 ? "object-[62%_center]" : index % 3 === 2 ? "object-[38%_center]" : "object-center"}`}
+          className="object-cover object-center transition duration-700 group-hover:scale-105"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
