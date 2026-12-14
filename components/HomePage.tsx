@@ -10,6 +10,8 @@ const campaigns = [
   { eyebrow: "DRESS LIKE YOU MEAN IT", title: "BUILT TO BE WORN YOUR WAY.", cta: "Discover LUMEN" },
 ];
 
+const marqueeWords = ["LUMEN", "GLOW", "RADIANCE", "BEAUTY", "ELEGANCE", "LIGHT"];
+
 const products = [
   { name: "The Form Jacket", category: "Lightweight outerwear", price: "€129", tag: "NEW" },
   { name: "Everyday Trouser", category: "Relaxed tailoring", price: "€89", tag: "" },
@@ -134,8 +136,24 @@ function Hero() {
 function Trending() {
   return (
     <section className="overflow-hidden pb-20 pt-12 md:pb-28 md:pt-20">
-      <div aria-hidden="true" className="marquee-track flex w-max items-center gap-10 py-2 text-[18vw] font-display font-extrabold leading-none tracking-[-0.08em] text-white/[0.09]">
-        <span>LUMEN — LUMEN — LUMEN — LUMEN —</span><span>LUMEN — LUMEN — LUMEN — LUMEN —</span>
+      <p className="sr-only">LUMEN — GLOW — RADIANCE — BEAUTY — ELEGANCE — LIGHT</p>
+      <div aria-hidden="true" className="marquee-stage relative isolate overflow-hidden border-y border-white/10 py-8 md:py-10">
+        <div className="marquee-track relative z-10 flex w-max items-center text-[17vw] font-display font-extrabold leading-none tracking-[-0.055em] md:text-[15vw]">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="marquee-sequence flex shrink-0 items-center">
+              {marqueeWords.map((word, index) => (
+                <span key={`${copy}-${index}`} className={`marquee-word marquee-word-${index}`}>
+                  <span>{word}</span><span className="marquee-separator">—</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <span className="marquee-streak marquee-streak-one" />
+        <span className="marquee-streak marquee-streak-two" />
+        <span className="marquee-particle marquee-particle-one" />
+        <span className="marquee-particle marquee-particle-two" />
+        <span className="marquee-particle marquee-particle-three" />
       </div>
       <div className="mx-auto mt-10 grid max-w-[1440px] gap-8 px-5 md:mt-20 md:grid-cols-[0.8fr_1.2fr] md:items-end md:gap-14 md:px-12 lg:px-20">
         <div className="flex flex-col items-start md:pb-10">
