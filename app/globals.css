@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@theme inline {
+  --color-ink: #0a0a0a;
+  --color-mist: #a3a3a3;
+  --font-display: var(--font-jost), sans-serif;
+  --font-body: var(--font-manrope), sans-serif;
+}
+body { background: var(--color-ink); color: #fff; font-family: var(--font-body); }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.splash { animation: out .4s ease 1s forwards; }
+.splash svg { animation: in .7s ease both; }
+@keyframes in { from { opacity: 0 } }
+@keyframes out { to { opacity: 0; visibility: hidden } }
+@media (prefers-reduced-motion: reduce) { .splash { display: none !important } }
