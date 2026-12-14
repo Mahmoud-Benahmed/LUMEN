@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const campaigns = [
-  { eyebrow: "THE NEW SEASON", title: "MOVE IN\nYOUR OWN\nDIRECTION.", cta: "Shop the collection" },
-  { eyebrow: "MADE FOR EVERY DAY", title: "GOOD FORM.\nNO RULES.\nJUST YOU.", cta: "Explore new arrivals" },
-  { eyebrow: "DRESS LIKE YOU MEAN IT", title: "BUILT TO\nBE WORN\nYOUR WAY.", cta: "Discover LUMEN" },
+  { eyebrow: "THE NEW SEASON", title: "MOVE IN YOUR OWN DIRECTION.", cta: "Shop the collection" },
+  { eyebrow: "MADE FOR EVERY DAY", title: "GOOD FORM. NO RULES. JUST YOU.", cta: "Explore new arrivals" },
+  { eyebrow: "DRESS LIKE YOU MEAN IT", title: "BUILT TO BE WORN YOUR WAY.", cta: "Discover LUMEN" },
 ];
 
 const products = [
@@ -34,10 +34,20 @@ function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [campaign, setCampaign] = useState(0);
   const [showPlayButton, setShowPlayButton] = useState(false);
+  const [isHeroContentVisible, setIsHeroContentVisible] = useState(true);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
+    const syncHeroContentVisibility = () => {
+      const hasDuration = Number.isFinite(video.duration) && video.duration > 0;
+      setIsHeroContentVisible(!hasDuration || video.duration - video.currentTime > 3);
+    };
+
+    video.addEventListener("timeupdate", syncHeroContentVisibility);
+    video.addEventListener("seeked", syncHeroContentVisibility);
+    video.addEventListener("loadedmetadata", syncHeroContentVisibility);
 
     const startVideo = async (restart = false) => {
       if (restart) {
@@ -65,7 +75,12 @@ function Hero() {
       video.pause();
     }
 
-    return () => document.removeEventListener("animationend", handleSplashAnimationEnd);
+    return () => {
+      document.removeEventListener("animationend", handleSplashAnimationEnd);
+      video.removeEventListener("timeupdate", syncHeroContentVisibility);
+      video.removeEventListener("seeked", syncHeroContentVisibility);
+      video.removeEventListener("loadedmetadata", syncHeroContentVisibility);
+    };
   }, []);
 
   const handlePlayClick = async () => {
@@ -97,10 +112,10 @@ function Hero() {
           Play
         </button>
       )}
-      <div className="mx-auto flex w-full max-w-[1600px] flex-col justify-end px-5 pb-28 pt-36 md:px-12 md:pb-24 lg:px-20">
-        <p className="mb-5 text-xs font-semibold tracking-[0.24em] text-white/75 md:text-sm">{campaigns[campaign].eyebrow}</p>
-        <h1 className="max-w-5xl whitespace-pre-line font-display text-[clamp(3.5rem,10vw,9.5rem)] font-extrabold leading-[0.84] tracking-[-0.055em] text-transparent [-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]">{campaigns[campaign].title}</h1>
-        <Link href="/new-deals" className="mt-8 inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-white/85 focus-visible:outline-white md:mt-10 md:px-8">
+      <div aria-hidden={!isHeroContentVisible} inert={!isHeroContentVisible} className={`mx-auto flex w-full max-w-[1600px] flex-col justify-end px-5 pb-28 pt-36 transition-opacity duration-500 md:px-12 md:pb-24 lg:px-20 ${isHeroContentVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+        <p className="mb-3 text-xs font-semibold tracking-[0.24em] text-white/75 md:text-sm">{campaigns[campaign].eyebrow}</p>
+        <h1 className="max-w-2xl whitespace-normal font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-white md:text-[32px]">{campaigns[campaign].title}</h1>
+        <Link href="/new-deals" className="mt-5 inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-white/85 focus-visible:outline-white md:px-8">
           {campaigns[campaign].cta}<ArrowIcon />
         </Link>
       </div>
