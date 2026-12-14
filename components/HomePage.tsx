@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -33,6 +33,52 @@ function ArrowIcon() {
 function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [campaign, setCampaign] = useState(0);
+  const [showPlayButton, setShowPlayButton] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const startVideo = async (restart = false) => {
+      if (restart) {
+        video.pause();
+        video.currentTime = 0;
+      }
+      try {
+        await video.play();
+        setShowPlayButton(false);
+      } catch {
+        setShowPlayButton(true);
+      }
+    };
+
+    const handleSplashAnimationEnd = (event: AnimationEvent) => {
+      if (event.target instanceof Element && event.target.matches(".splash")) {
+        void startVideo(true);
+      }
+    };
+
+    document.addEventListener("animationend", handleSplashAnimationEnd);
+    if (!document.querySelector(".splash") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void startVideo();
+    } else {
+      video.pause();
+    }
+
+    return () => document.removeEventListener("animationend", handleSplashAnimationEnd);
+  }, []);
+
+  const handlePlayClick = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+    try {
+      await video.play();
+      setShowPlayButton(false);
+    } catch {
+      setShowPlayButton(true);
+    }
+  };
+
   const chooseCampaign = (index: number) => {
     setCampaign(index);
     const video = videoRef.current;
@@ -40,12 +86,17 @@ function Hero() {
   };
 
   return (
-    <section aria-label="LUMEN seasonal campaign" className="hero relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink md:min-h-[calc(100svh-1rem)]">
-      <video ref={videoRef} className="absolute inset-0 -z-20 size-full object-cover" autoPlay muted loop playsInline poster="/images/trend-editorial.png" aria-label="LUMEN seasonal fashion campaign">
+    <section aria-label="LUMEN seasonal campaign" className="hero relative isolate flex min-h-[88svh] items-end overflow-hidden bg-black md:min-h-[calc(100svh-1rem)]">
+      <video ref={videoRef} className="absolute inset-0 -z-20 size-full object-cover" autoPlay muted loop playsInline preload="auto" aria-label="LUMEN seasonal fashion campaign">
         <source src="/videos/hero-1.mp4" type="video/mp4" />
       </video>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/25 to-black/10" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
+      {showPlayButton && (
+        <button type="button" onClick={handlePlayClick} className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/50 bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          Play
+        </button>
+      )}
       <div className="mx-auto flex w-full max-w-[1600px] flex-col justify-end px-5 pb-28 pt-36 md:px-12 md:pb-24 lg:px-20">
         <p className="mb-5 text-xs font-semibold tracking-[0.24em] text-white/75 md:text-sm">{campaigns[campaign].eyebrow}</p>
         <h1 className="max-w-5xl whitespace-pre-line font-display text-[clamp(3.5rem,10vw,9.5rem)] font-extrabold leading-[0.84] tracking-[-0.055em] text-transparent [-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]">{campaigns[campaign].title}</h1>
