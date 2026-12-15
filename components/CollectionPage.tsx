@@ -25,12 +25,11 @@ const sortOrders: { value: SortOrder; label: string }[] = [
 
 export default function CollectionPage({
   section,
-  categories,
   products,
   filters,
 }: {
   section: CatalogSection;
-  categories: CatalogCategory[];
+  categories?: CatalogCategory[];
   products: CatalogProduct[];
   filters: CollectionFilters;
 }) {
@@ -44,30 +43,7 @@ export default function CollectionPage({
         <p className="mt-5 max-w-xl text-sm leading-7 text-mist md:text-base">{copy.description}</p>
       </header>
 
-      <nav aria-label="Shop categories" className="mt-9 flex flex-wrap gap-2">
-        {categories.map((category) => {
-          const active = category.slug === section;
-          return (
-            <Link
-              key={category.id}
-              href={`/${category.slug}`}
-              aria-current={active ? "page" : undefined}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${active ? "border-white bg-white text-black" : "border-white/20 text-white/70 hover:border-white/60 hover:text-white"}`}
-            >
-              {category.name}
-            </Link>
-          );
-        })}
-        <Link
-          href="/new-deals"
-          aria-current={section === "new-deals" ? "page" : undefined}
-          className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${section === "new-deals" ? "border-white bg-white text-black" : "border-white/20 text-white/70 hover:border-white/60 hover:text-white"}`}
-        >
-          New Deals
-        </Link>
-      </nav>
-
-      <form action={`/${section}`} method="get" className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 border-y border-white/15 py-4">
+      <form action={`/${section}`} method="get" className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 border-y border-white/15 py-4">
         <label className="flex items-center gap-2.5 text-sm text-white/80">
           <input
             type="checkbox"
@@ -91,7 +67,7 @@ export default function CollectionPage({
           </select>
         </label>
         <button type="submit" className="min-h-10 rounded-full bg-white px-5 text-xs font-bold uppercase tracking-[0.12em] text-black transition hover:bg-white/85">Apply</button>
-        <Link href={`/${section}`} className="text-xs font-semibold text-white/60 underline underline-offset-4 transition hover:text-white">Reset</Link>
+        <Link href={`/${section}`} className="inline-flex min-h-10 items-center rounded-full border border-white/25 px-5 text-xs font-bold uppercase tracking-[0.12em] text-white/80 transition hover:border-white hover:bg-white hover:text-black focus-visible:outline-white">Reset</Link>
       </form>
 
       <div className="flex items-center justify-between gap-4 py-5 text-xs text-mist">

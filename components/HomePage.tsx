@@ -32,8 +32,11 @@ function ArrowIcon() {
   return <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
+const heroVideos = ["/videos/hero-1.mp4", "/videos/hero-2.mp4"];
+
 function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoIndex, setVideoIndex] = useState(0);
   const [campaign, setCampaign] = useState(0);
   const [showPlayButton, setShowPlayButton] = useState(false);
   const [isHeroContentVisible, setIsHeroContentVisible] = useState(true);
@@ -47,9 +50,14 @@ function Hero() {
       setIsHeroContentVisible(!hasDuration || video.duration - video.currentTime > 3);
     };
 
+    const handleEnded = () => {
+      setVideoIndex((prev) => (prev + 1) % heroVideos.length);
+    };
+
     video.addEventListener("timeupdate", syncHeroContentVisibility);
     video.addEventListener("seeked", syncHeroContentVisibility);
     video.addEventListener("loadedmetadata", syncHeroContentVisibility);
+    video.addEventListener("ended", handleEnded);
 
     const startVideo = async (restart = false) => {
       if (restart) {
@@ -82,8 +90,17 @@ function Hero() {
       video.removeEventListener("timeupdate", syncHeroContentVisibility);
       video.removeEventListener("seeked", syncHeroContentVisibility);
       video.removeEventListener("loadedmetadata", syncHeroContentVisibility);
+      video.removeEventListener("ended", handleEnded);
     };
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (document.querySelector(".splash") && videoIndex === 0) return;
+    video.load();
+    void video.play().then(() => setShowPlayButton(false)).catch(() => setShowPlayButton(true));
+  }, [videoIndex]);
 
   const handlePlayClick = async () => {
     const video = videoRef.current;
@@ -104,9 +121,7 @@ function Hero() {
 
   return (
     <section aria-label="LUMEN seasonal campaign" className="hero relative isolate flex min-h-[88svh] items-end overflow-hidden bg-black md:min-h-[calc(100svh-1rem)]">
-      <video ref={videoRef} className="absolute inset-0 -z-20 size-full object-cover" autoPlay muted loop playsInline preload="auto" aria-label="LUMEN seasonal fashion campaign">
-        <source src="/videos/hero-1.mp4" type="video/mp4" />
-      </video>
+      <video ref={videoRef} src={heroVideos[videoIndex]} className="absolute inset-0 -z-20 size-full object-cover" autoPlay muted playsInline preload="auto" aria-label="LUMEN seasonal fashion campaign" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/25 to-black/10" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
       {showPlayButton && (
@@ -213,8 +228,8 @@ function AboutBrand() {
   };
   return (
     <section id="about" className="mx-auto grid max-w-[1440px] gap-8 px-5 py-16 md:grid-cols-2 md:items-center md:gap-14 md:px-12 md:py-28 lg:px-20">
-      <div className="relative min-h-[360px] overflow-hidden rounded-[1.5rem] bg-graphite md:min-h-[580px]">
-        <Image src="/images/home/about-brand-studio.jpg" alt="Neutral-toned garments hanging on a minimalist wooden rack inside the LUMEN design studio" fill className="object-cover object-center" sizes="(max-width: 768px) 100vw, 50vw" />
+      <div className="relative min-h-[360px] overflow-hidden rounded-[1.5rem] bg-black md:min-h-[580px]">
+        <Image src="/images/home/lumen-brand-mark.jpg" alt="LUMEN monogram logo" fill className="object-contain object-center p-6" sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
       <div className="py-2 md:py-10"><p className="eyebrow">DESIGNED TO LIVE IN</p><h2 className="mt-4 font-display text-5xl font-extrabold leading-[0.9] tracking-[-0.055em] md:text-7xl">ABOUT<br />THE BRAND.</h2>
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-b border-white/15" role="tablist" aria-label="About LUMEN">

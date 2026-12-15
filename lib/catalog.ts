@@ -359,3 +359,39 @@ export async function getCollectionData(
       : products,
   };
 }
+
+export async function getProductBySlug(slug: string): Promise<CatalogProduct | null> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return fallbackProducts.find((p) => p.slug === slug) ?? null;
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select(productColumns)
+    .eq("status", "published")
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to load this LUMEN product.");
+  return (data as CatalogProduct | null) ?? null;
+}
+
+export async function getProductsByIds(ids: string[]): Promise<CatalogProduct[]> {
+  const uniqueIds = Array.from(new Set(ids.filter(Boolean)));
+  if (uniqueIds.length === 0) return [];
+
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return fallbackProducts.filter((p) => uniqueIds.includes(p.id));
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select(productColumns)
+    .eq("status", "published")
+    .in("id", uniqueIds);
+
+  if (error) throw new Error("Unable to verify LUMEN product availability.");
+  return (data ?? []) as CatalogProduct[];
+}

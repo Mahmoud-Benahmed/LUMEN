@@ -4,7 +4,7 @@ import Logo from "./Logo";
 const footerLinks = [
   { title: "Explore", links: [["Men", "/men"], ["Women", "/women"], ["Accessories", "/accessories"], ["New Deals", "/new-deals"]] },
   { title: "LUMEN", links: [["Our story", "/#about"], ["Search", "/search"], ["Wishlist", "/wishlist"], ["Account", "/account"]] },
-  { title: "Need a hand?", links: [["Contact", "mailto:hello@lumen.example"], ["Delivery & returns", "/delivery"], ["FAQs", "/faq"]] },
+  { title: "Need a hand?", links: [["Contact", "/contact"], ["Delivery & returns", "/delivery"], ["FAQs", "/faq"]] },
 ];
 
 export default function Footer() {
@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">{footerLinks.map((column) => <div key={column.title}><h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">{column.title}</h3><ul className="mt-4 flex flex-col gap-3">{column.links.map(([label, href]) => <li key={label}><Link href={href} className="text-sm text-white/80 transition hover:text-white">{label}</Link></li>)}</ul></div>)}</div>
         </div>
         <div className="mt-16 md:mt-24"><Logo className="w-full" /></div>
-        <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-5 text-[10px] tracking-wide text-white/45 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 LUMEN. Made for the everyday.</p><p>EUR · VAT included · Visa &nbsp; Mastercard &nbsp; PayPal</p></div>
+        <div className="mt-5 border-t border-white/10 pt-5 text-center text-[10px] tracking-wide text-white/45"><p>© 2026 LUMEN. Made for the everyday.</p></div>
       </div>
     </footer>
   );
