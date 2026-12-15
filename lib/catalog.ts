@@ -427,17 +427,6 @@ export async function getCollectionData(
     }
   }
 
-  if (section === "men" && !filters.saleOnly && !products.some((p) => p.slug === FEATURED_MEN_BOMBER_SLUG)) {
-    const matchesPrice =
-      filters.price === "all" ||
-      (filters.price === "under-75" && MEN_BOMBER_RECORD.price_eur <= 75) ||
-      (filters.price === "75-125" && MEN_BOMBER_RECORD.price_eur >= 75 && MEN_BOMBER_RECORD.price_eur <= 125) ||
-      (filters.price === "over-125" && MEN_BOMBER_RECORD.price_eur > 125);
-    if (matchesPrice) {
-      products = [enrichProduct(MEN_BOMBER_RECORD), ...products];
-    }
-  }
-
   return {
     categories: (categoriesResult.data ?? []) as CatalogCategory[],
     category,
@@ -462,9 +451,7 @@ export async function getProductBySlug(slug: string): Promise<CatalogProduct | n
     .maybeSingle();
 
   if (error) throw new Error("Unable to load this LUMEN product.");
-  if (data) return enrichProduct(data as CatalogProduct);
-  if (slug === FEATURED_MEN_BOMBER_SLUG) return enrichProduct(MEN_BOMBER_RECORD);
-  return null;
+  return data ? enrichProduct(data as CatalogProduct) : null;
 }
 
 export async function getProductsByIds(ids: string[]): Promise<CatalogProduct[]> {
