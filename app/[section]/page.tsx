@@ -24,7 +24,6 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps) {
   const { section } = await params;
   return {
-    title: titles[section] ? `${titles[section]} | LUMEN` : "Collection | LUMEN",
     description: `Shop the LUMEN ${titles[section] ?? "collection"} in EUR, with VAT included.`,
   };
 }

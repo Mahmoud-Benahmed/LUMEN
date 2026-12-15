@@ -5,7 +5,7 @@ import { ContactFaqAccordion, ContactForm } from "@/components/ContactClient";
 import { CONTACT_CHANNELS, SUPPORT_HOURS } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Contact | LUMEN",
+  title: "LUMEN",
   description:
     "Get in touch with LUMEN Customer Care for order support, product questions, and brand partnerships.",
 };

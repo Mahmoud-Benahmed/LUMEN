@@ -36,6 +36,7 @@ const heroVideos = ["/videos/hero-1.mp4", "/videos/hero-2.mp4"];
 
 function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const prevVideoIndexRef = useRef(0);
   const [videoIndex, setVideoIndex] = useState(0);
   const [campaign, setCampaign] = useState(0);
   const [showPlayButton, setShowPlayButton] = useState(false);
@@ -44,6 +45,13 @@ function Hero() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
+    // Ensure muted + playsInline are set on the DOM element for strict browser autoplay policies
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    let started = false;
 
     const syncHeroContentVisibility = () => {
       const hasDuration = Number.isFinite(video.duration) && video.duration > 0;
@@ -60,6 +68,8 @@ function Hero() {
     video.addEventListener("ended", handleEnded);
 
     const startVideo = async (restart = false) => {
+      if (started && !restart) return;
+      started = true;
       if (restart) {
         video.pause();
         video.currentTime = 0;
@@ -79,13 +89,20 @@ function Hero() {
     };
 
     document.addEventListener("animationend", handleSplashAnimationEnd);
+
+    let fallbackTimer: number | undefined;
     if (!document.querySelector(".splash") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       void startVideo();
     } else {
       video.pause();
+      // Guarantee video starts even if Splash unmounts before animationend fires
+      fallbackTimer = window.setTimeout(() => {
+        if (!started) void startVideo(true);
+      }, 1550);
     }
 
     return () => {
+      if (fallbackTimer) window.clearTimeout(fallbackTimer);
       document.removeEventListener("animationend", handleSplashAnimationEnd);
       video.removeEventListener("timeupdate", syncHeroContentVisibility);
       video.removeEventListener("seeked", syncHeroContentVisibility);
@@ -95,9 +112,11 @@ function Hero() {
   }, []);
 
   useEffect(() => {
+    if (prevVideoIndexRef.current === videoIndex) return;
+    prevVideoIndexRef.current = videoIndex;
     const video = videoRef.current;
     if (!video) return;
-    if (document.querySelector(".splash") && videoIndex === 0) return;
+    video.muted = true;
     video.load();
     void video.play().then(() => setShowPlayButton(false)).catch(() => setShowPlayButton(true));
   }, [videoIndex]);
