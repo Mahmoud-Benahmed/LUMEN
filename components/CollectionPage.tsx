@@ -39,7 +39,7 @@ export default function CollectionPage({
     <section className="mx-auto min-h-[70vh] max-w-[1600px] px-5 pb-20 pt-28 md:px-12 md:pb-28 md:pt-36 lg:px-20">
       <header className="max-w-3xl">
         <p className="eyebrow">THE LUMEN COLLECTION</p>
-        <h1 className="mt-4 text-balance font-display text-6xl font-extrabold uppercase leading-[0.9] tracking-[-0.055em] md:text-8xl">{copy.title}</h1>
+        <h1 className="mt-4 text-balance font-display text-[clamp(2.5rem,11vw,6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.055em]">{copy.title}</h1>
         <p className="mt-5 max-w-xl text-sm leading-7 text-mist md:text-base">{copy.description}</p>
       </header>
 

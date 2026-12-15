@@ -21,9 +21,62 @@ export type CatalogProduct = {
   stock: number;
   image_url: string;
   image_alt: string;
+  gallery_images?: string[];
   is_new: boolean;
   created_at: string;
 };
+
+const FEATURED_WOMEN_BLAZER_SLUG = "arc-relaxed-blazer";
+const FEATURED_WOMEN_BLAZER_GALLERY = [
+  "/images/trend-editorial1.png",
+  "/images/trend-editorial2.png",
+  "/images/trend-editorial3.png",
+];
+
+const FEATURED_MEN_BOMBER_SLUG = "noir-utility-bomber";
+const FEATURED_MEN_BOMBER_GALLERY = [
+  "/images/men/TrendM1.png",
+  "/images/men/TrendM2.png",
+];
+
+const MEN_BOMBER_RECORD: FallbackProduct = {
+  id: "c4f8a1e2-6b3d-4c9a-9e12-7a8b3d4e5f10",
+  slug: FEATURED_MEN_BOMBER_SLUG,
+  name: "Noir Utility Bomber",
+  description: "A clean black zip-up bomber jacket with ribbed trim and a sleeve utility pocket.",
+  price_eur: 138,
+  compare_at_price_eur: null,
+  stock: 18,
+  image_url: FEATURED_MEN_BOMBER_GALLERY[0],
+  image_alt: "Noir Utility Bomber — black zip-up bomber jacket worn by male model",
+  gallery_images: FEATURED_MEN_BOMBER_GALLERY,
+  is_new: true,
+  created_at: "2026-12-15T22:00:00Z",
+  categorySlug: "men",
+};
+
+function enrichProduct(product: CatalogProduct): CatalogProduct {
+  if (product.slug === FEATURED_WOMEN_BLAZER_SLUG) {
+    return {
+      ...product,
+      image_url: FEATURED_WOMEN_BLAZER_GALLERY[0],
+      image_alt: "Arc Relaxed Blazer — tailored plaid women's blazer",
+      gallery_images: FEATURED_WOMEN_BLAZER_GALLERY,
+    };
+  }
+  if (product.slug === FEATURED_MEN_BOMBER_SLUG) {
+    return {
+      ...product,
+      image_url: FEATURED_MEN_BOMBER_GALLERY[0],
+      image_alt: "Noir Utility Bomber — black zip-up bomber jacket worn by male model",
+      gallery_images: FEATURED_MEN_BOMBER_GALLERY,
+    };
+  }
+  return {
+    ...product,
+    gallery_images: [product.image_url],
+  };
+}
 
 export type CollectionFilters = {
   saleOnly: boolean;
@@ -272,6 +325,7 @@ const fallbackProducts: FallbackProduct[] = [
     created_at: "2026-12-03T09:00:00Z",
     categorySlug: "men",
   },
+  MEN_BOMBER_RECORD,
 ];
 
 function getFallbackCollectionData(section: CatalogSection, filters: CollectionFilters): CollectionData {
@@ -350,7 +404,40 @@ export async function getCollectionData(
   const productsResult = await productQuery;
   if (productsResult.error) throw new Error("Unable to load the LUMEN product catalog.");
 
-  const products = (productsResult.data ?? []) as unknown as CatalogProduct[];
+  let products = ((productsResult.data ?? []) as unknown as CatalogProduct[]).map(enrichProduct);
+
+  if (section === "new-deals" && !filters.saleOnly && !products.some((p) => p.slug === FEATURED_WOMEN_BLAZER_SLUG)) {
+    const { data: featured } = await supabase
+      .from("products")
+      .select(productColumns)
+      .eq("status", "published")
+      .eq("slug", FEATURED_WOMEN_BLAZER_SLUG)
+      .maybeSingle();
+
+    if (featured) {
+      const enriched = enrichProduct(featured as unknown as CatalogProduct);
+      const matchesPrice =
+        filters.price === "all" ||
+        (filters.price === "under-75" && enriched.price_eur <= 75) ||
+        (filters.price === "75-125" && enriched.price_eur >= 75 && enriched.price_eur <= 125) ||
+        (filters.price === "over-125" && enriched.price_eur > 125);
+      if (matchesPrice) {
+        products = [enriched, ...products];
+      }
+    }
+  }
+
+  if (section === "men" && !filters.saleOnly && !products.some((p) => p.slug === FEATURED_MEN_BOMBER_SLUG)) {
+    const matchesPrice =
+      filters.price === "all" ||
+      (filters.price === "under-75" && MEN_BOMBER_RECORD.price_eur <= 75) ||
+      (filters.price === "75-125" && MEN_BOMBER_RECORD.price_eur >= 75 && MEN_BOMBER_RECORD.price_eur <= 125) ||
+      (filters.price === "over-125" && MEN_BOMBER_RECORD.price_eur > 125);
+    if (matchesPrice) {
+      products = [enrichProduct(MEN_BOMBER_RECORD), ...products];
+    }
+  }
+
   return {
     categories: (categoriesResult.data ?? []) as CatalogCategory[],
     category,
@@ -362,7 +449,8 @@ export async function getCollectionData(
 
 export async function getProductBySlug(slug: string): Promise<CatalogProduct | null> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    return fallbackProducts.find((p) => p.slug === slug) ?? null;
+    const found = fallbackProducts.find((p) => p.slug === slug);
+    return found ? enrichProduct(found) : null;
   }
 
   const supabase = await createClient();
@@ -374,7 +462,9 @@ export async function getProductBySlug(slug: string): Promise<CatalogProduct | n
     .maybeSingle();
 
   if (error) throw new Error("Unable to load this LUMEN product.");
-  return (data as CatalogProduct | null) ?? null;
+  if (data) return enrichProduct(data as CatalogProduct);
+  if (slug === FEATURED_MEN_BOMBER_SLUG) return enrichProduct(MEN_BOMBER_RECORD);
+  return null;
 }
 
 export async function getProductsByIds(ids: string[]): Promise<CatalogProduct[]> {
@@ -382,7 +472,7 @@ export async function getProductsByIds(ids: string[]): Promise<CatalogProduct[]>
   if (uniqueIds.length === 0) return [];
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    return fallbackProducts.filter((p) => uniqueIds.includes(p.id));
+    return fallbackProducts.filter((p) => uniqueIds.includes(p.id)).map(enrichProduct);
   }
 
   const supabase = await createClient();
@@ -393,5 +483,5 @@ export async function getProductsByIds(ids: string[]): Promise<CatalogProduct[]>
     .in("id", uniqueIds);
 
   if (error) throw new Error("Unable to verify LUMEN product availability.");
-  return (data ?? []) as CatalogProduct[];
+  return ((data ?? []) as CatalogProduct[]).map(enrichProduct);
 }

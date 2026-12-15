@@ -120,7 +120,7 @@ function Hero() {
   };
 
   return (
-    <section aria-label="LUMEN seasonal campaign" className="hero relative isolate flex min-h-[88svh] items-end overflow-hidden bg-black md:min-h-[calc(100svh-1rem)]">
+    <section aria-label="LUMEN seasonal campaign" className="hero relative isolate flex min-h-[85svh] items-end overflow-hidden bg-black md:min-h-[100svh]">
       <video ref={videoRef} src={heroVideos[videoIndex]} className="absolute inset-0 -z-20 size-full object-cover" autoPlay muted playsInline preload="auto" aria-label="LUMEN seasonal fashion campaign" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/25 to-black/10" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
@@ -129,16 +129,16 @@ function Hero() {
           Play
         </button>
       )}
-      <div aria-hidden={!isHeroContentVisible} inert={!isHeroContentVisible} className={`mx-auto flex w-full max-w-[1600px] flex-col justify-end px-5 pb-28 pt-36 transition-opacity duration-500 md:px-12 md:pb-24 lg:px-20 ${isHeroContentVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+      <div aria-hidden={!isHeroContentVisible} inert={!isHeroContentVisible} className={`mx-auto flex w-full max-w-[1600px] flex-col justify-end px-5 pb-24 pt-32 transition-opacity duration-500 md:px-12 md:pb-24 md:pt-36 lg:px-20 ${isHeroContentVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <p className="mb-3 text-xs font-semibold tracking-[0.24em] text-white/75 md:text-sm">{campaigns[campaign].eyebrow}</p>
-        <h1 className="max-w-2xl whitespace-normal font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-white md:text-[32px]">{campaigns[campaign].title}</h1>
+        <h1 className="max-w-2xl whitespace-normal font-display text-[clamp(1.5rem,4vw,2rem)] font-extrabold leading-tight tracking-[-0.03em] text-white">{campaigns[campaign].title}</h1>
         <Link href="/new-deals" className="mt-5 inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-white/85 focus-visible:outline-white md:px-8">
           {campaigns[campaign].cta}<ArrowIcon />
         </Link>
       </div>
       <div className="absolute bottom-7 right-5 flex gap-2 md:bottom-10 md:right-12" role="group" aria-label="Choose campaign chapter">
         {campaigns.map((item, index) => (
-          <button key={item.eyebrow} type="button" onClick={() => chooseCampaign(index)} aria-label={`Show campaign ${index + 1}: ${item.eyebrow}`} aria-pressed={campaign === index} className="group flex h-8 w-12 items-center md:w-20">
+          <button key={item.eyebrow} type="button" onClick={() => chooseCampaign(index)} aria-label={`Show campaign ${index + 1}: ${item.eyebrow}`} aria-pressed={campaign === index} className="group flex h-8 w-8 items-center sm:w-12 md:w-20">
             <span className="h-0.5 w-full overflow-hidden bg-white/45"><span className={`block h-full bg-white transition-all duration-500 ${campaign === index ? "w-full" : "w-0 group-hover:w-1/3"}`} /></span>
           </button>
         ))}
@@ -150,10 +150,10 @@ function Hero() {
 
 function Trending() {
   return (
-    <section className="overflow-hidden pb-20 pt-12 md:pb-28 md:pt-20">
+    <section className="overflow-hidden pb-16 pt-0 md:pb-28 md:pt-0">
       <p className="sr-only">LUMEN — GLOW — RADIANCE — BEAUTY — ELEGANCE — LIGHT</p>
-      <div aria-hidden="true" className="marquee-stage relative isolate overflow-hidden border-y border-white/10 py-8 md:py-10">
-        <div className="marquee-track relative z-10 flex w-max items-center text-[17vw] font-display font-extrabold leading-none tracking-[-0.055em] md:text-[15vw]">
+      <div aria-hidden="true" className="marquee-stage relative isolate overflow-hidden border-y border-white/10 py-5 md:py-7">
+        <div className="marquee-track relative z-10 flex w-max items-center text-[clamp(3.25rem,15vw,13rem)] font-display font-extrabold leading-none tracking-[-0.055em]">
           {[0, 1].map((copy) => (
             <div key={copy} className="marquee-sequence flex shrink-0 items-center">
               {marqueeWords.map((word, index) => (
@@ -173,15 +173,30 @@ function Trending() {
       <div className="mx-auto mt-10 grid max-w-[1440px] gap-8 px-5 md:mt-20 md:grid-cols-[0.8fr_1.2fr] md:items-end md:gap-14 md:px-12 lg:px-20">
         <div className="flex flex-col items-start md:pb-10">
           <p className="eyebrow">01 / NOW IN ROTATION</p>
-          <h2 className="mt-4 max-w-md font-display text-5xl font-extrabold leading-[0.9] tracking-[-0.05em] md:text-7xl">NEW<br />TRENDS.</h2>
+          <h2 className="mt-4 max-w-md font-display text-[clamp(2.75rem,8vw,4.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em]">NEW<br />TRENDS.</h2>
           <p className="mt-5 max-w-sm text-sm leading-6 text-mist md:text-base">A fresh point of view on the pieces you reach for, season after season.</p>
           <Link href="/new-deals" className="mt-8 inline-flex items-center gap-3 border-b border-white pb-2 text-sm font-semibold">Explore new arrivals <ArrowIcon /></Link>
         </div>
-        <div className="trend-image relative min-h-[440px] overflow-hidden rounded-[1.5rem] bg-graphite md:min-h-[600px] md:rounded-[2rem]">
-          <Image src="/images/trend-editorial.png" alt="LUMEN seasonal look: structured charcoal layers in a modern city setting" fill priority className="object-cover object-center transition duration-700 hover:scale-[1.02]" sizes="(max-width: 768px) 100vw, 60vw" />
-          <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-black/35 p-4 text-white shadow-2xl backdrop-blur-xl md:inset-x-5 md:bottom-5 md:p-6">
-            <div><p className="text-[10px] font-semibold tracking-[0.18em] text-white/65">THE NEW STANDARD</p><h3 className="mt-1 text-lg font-semibold md:text-xl">Utility, reimagined</h3><p className="mt-1 text-sm text-white/75">From €89 · XS—XXL</p></div>
-            <Link href="/new-deals" className="flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-3 text-xs font-bold text-black md:px-5">Shop now <ArrowIcon /></Link>
+        <div className="trend-image relative aspect-[4/5] min-h-[360px] w-full overflow-hidden rounded-[1.5rem] bg-graphite sm:min-h-[480px] md:aspect-auto md:min-h-[640px] md:rounded-[2rem]">
+          <Link href="/new-deals" aria-label="Shop Arc Relaxed Blazer in New Deals" className="block size-full focus-visible:outline-white" data-cursor="view">
+            <Image
+              src="/images/trend-editorial1.png"
+              alt="Arc Relaxed Blazer — tailored plaid women's blazer"
+              fill
+              priority
+              className="object-cover object-top"
+              sizes="(max-width: 768px) 100vw, 60vw"
+            />
+          </Link>
+          <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-black/45 p-4 text-white shadow-2xl backdrop-blur-xl md:inset-x-5 md:bottom-5 md:p-6">
+            <Link href="/new-deals" className="min-w-0 flex-1 focus-visible:outline-white">
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-white/65">THE NEW STANDARD</p>
+              <h3 className="mt-1 truncate text-lg font-semibold md:text-xl">Arc Relaxed Blazer</h3>
+              <p className="mt-1 text-sm text-white/75">€168 · Women · XS—XXL</p>
+            </Link>
+            <Link href="/new-deals" className="flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-3 text-xs font-bold text-black transition hover:bg-white/85 md:px-5">
+              Shop now <ArrowIcon />
+            </Link>
           </div>
         </div>
       </div>

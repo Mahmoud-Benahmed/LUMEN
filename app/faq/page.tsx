@@ -75,7 +75,7 @@ export default function FaqPage() {
 
         <div className="mx-auto max-w-[1440px] px-5 pb-16 md:px-12 md:pb-24 lg:px-20">
           <p className="eyebrow">LUMEN CUSTOMER CARE</p>
-          <h1 className="mt-4 font-display text-6xl font-extrabold uppercase leading-[0.88] tracking-[-0.055em] md:text-8xl lg:text-9xl">
+          <h1 className="mt-4 font-display text-[clamp(2.6rem,11.5vw,7.5rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.055em]">
             GOT QUESTIONS?
           </h1>
           <p className="mt-6 max-w-2xl text-sm leading-7 text-mist md:text-base">

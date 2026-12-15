@@ -48,7 +48,7 @@ export default function ProductCard({ product, index }: { product: CatalogProduc
             alt={product.image_alt || product.name}
             fill
             loading={index < 4 ? "eager" : "lazy"}
-            className="object-cover object-center transition duration-700 group-hover:scale-105"
+            className="object-cover object-[50%_14%] transition duration-700 group-hover:scale-105"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
         </Link>
@@ -119,8 +119,8 @@ export default function ProductCard({ product, index }: { product: CatalogProduc
             Add to cart
           </button>
         ) : (
-          <div className="flex items-center justify-between gap-2 rounded-full border border-white/30 bg-white/5 px-2 py-1">
-            <div className="flex items-center gap-1">
+          <div className="flex items-center justify-between gap-1 rounded-full border border-white/30 bg-white/5 px-1.5 py-1 sm:gap-2 sm:px-2">
+            <div className="flex items-center gap-0.5 sm:gap-1">
               <button
                 type="button"
                 onClick={() => updateQuantity(product.id, qtyInCart - 1)}
@@ -153,7 +153,7 @@ export default function ProductCard({ product, index }: { product: CatalogProduc
                 removeFromCart(product.id);
               }}
               aria-label={`Remove ${product.name} from cart`}
-              className="rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/75 transition hover:bg-white hover:text-black focus-visible:outline-white"
+              className="rounded-full px-2 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/75 transition hover:bg-white hover:text-black focus-visible:outline-white sm:px-3 sm:tracking-[0.12em]"
             >
               Remove
             </button>

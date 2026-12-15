@@ -36,13 +36,13 @@ export default function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${scrolled || pathname !== "/" || open ? "border-white/10 bg-ink/95 backdrop-blur-xl" : "border-transparent bg-transparent"}`}>
-      <div className="mx-auto flex h-[4.5rem] max-w-[1600px] items-center justify-between gap-5 px-5 md:h-20 md:px-12 lg:px-20">
-        <Link href="/" aria-label="LUMEN home" className="shrink-0"><Logo className="w-[6.5rem] md:w-28" /></Link>
+      <div className="mx-auto flex h-[4.5rem] max-w-[1600px] items-center justify-between gap-3 px-4 sm:gap-5 sm:px-5 md:h-20 md:px-12 lg:px-20">
+        <Link href="/" aria-label="LUMEN home" className="shrink-0"><Logo className="w-24 sm:w-[6.5rem] md:w-28" /></Link>
         <nav aria-label="Main navigation" className="hidden flex-1 items-center justify-center gap-7 text-[11px] font-semibold uppercase tracking-[0.1em] lg:flex">
           {links.map(([label, href]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className={`relative py-3 transition-colors ${pathname === href ? "text-white after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white" : "text-white/70 hover:text-white"}`}>{label}</Link>)}
           <LumenRadio />
         </nav>
-        <div className="flex items-center gap-4 md:gap-5">
+        <div className="flex items-center gap-3 sm:gap-4 md:gap-5">
           <LumenRadio variant="mobile" />
           <Link href="/wishlist" aria-label={`Wishlist, ${displayFavCount} ${displayFavCount === 1 ? "item" : "items"}`} className="relative">
             <HeartIcon />

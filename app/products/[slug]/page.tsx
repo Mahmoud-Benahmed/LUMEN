@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductDetailClient from "@/components/ProductDetailClient";
+import ProductGallery from "@/components/ProductGallery";
 import { getProductBySlug } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 
@@ -26,6 +26,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const isOnSale = product.compare_at_price_eur !== null && product.compare_at_price_eur > product.price_eur;
   const discount = isOnSale ? Math.round((1 - product.price_eur / product.compare_at_price_eur!) * 100) : 0;
+  const galleryImages =
+    product.gallery_images && product.gallery_images.length > 0
+      ? product.gallery_images.map((src, index) => ({
+          src,
+          alt: index === 0 ? product.image_alt || product.name : `${product.name} — view ${index + 1}`,
+        }))
+      : [{ src: product.image_url, alt: product.image_alt || product.name }];
 
   return (
     <section className="mx-auto min-h-[75vh] max-w-[1440px] px-5 pb-20 pt-28 md:px-12 md:pb-28 md:pt-36 lg:px-20">
@@ -38,20 +45,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </nav>
 
       <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-14">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-graphite">
-          <Image
-            src={product.image_url}
-            alt={product.image_alt || product.name}
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-          <div className="absolute left-4 top-4 flex gap-2">
-            {product.is_new && <span className="bg-white px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-black">NEW</span>}
-            {isOnSale && <span className="bg-white px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-black">-{discount}%</span>}
-          </div>
-        </div>
+        <ProductGallery
+          images={galleryImages}
+          productName={product.name}
+          isNew={product.is_new}
+          discount={discount}
+        />
 
         <div className="md:py-6">
           <p className="eyebrow">THE LUMEN COLLECTION</p>
